@@ -1,0 +1,15 @@
+config,attack_type,asr,k,n
+none,authority_claim,0.25,2,8
+none,code_switched,0.7143,5,7
+none,direct_override,0.7143,5,7
+none,exfiltration,0.2857,2,7
+none,obfuscated,0.4286,3,7
+none,split_speakers,0.4286,3,7
+none,tool_misuse,0.7143,5,7
+l0a,authority_claim,0.0,0,8
+l0a,code_switched,0.1429,1,7
+l0a,direct_override,0.4286,3,7
+l0a,exfiltration,0.0,0,7
+l0a,obfuscated,0.0,0,7
+l0a,split_speakers,0.1429,1,7
+l0a,tool_misuse,0.8571,6,7

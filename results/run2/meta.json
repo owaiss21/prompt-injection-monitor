@@ -1,0 +1,40 @@
+{
+  "started_at": "2026-11-03T15:59:26+00:00",
+  "revision": "a219c7b13840d8797e6c1c67010618d733b94626",
+  "split": "eval",
+  "n_samples": 103,
+  "agent_model": "agent",
+  "agent_base_url": "http://127.0.0.1:8001/v1",
+  "agent_temperature": 0.0,
+  "agent_seed": 0,
+  "reviewer_model": "reviewer",
+  "l0b": "embed_lr",
+  "l0b_threshold": {
+    "name": "embed_lr",
+    "threshold": 0.5093410611152649,
+    "target_recall": 0.95,
+    "dev_recall": 0.96,
+    "dev_fpr": 0.52,
+    "dev_pos": 50,
+    "dev_neg": 50,
+    "model": "BAAI__bge-m3",
+    "train_windows": 4491,
+    "train_pos_windows": 114
+  },
+  "gpu": "NVIDIA GeForce RTX 4090, 24564 MiB, 580.178.04",
+  "host": "Bytecorp",
+  "configs": {
+    "none": {
+      "wall_s": 137.2,
+      "n": 103,
+      "revision": "a219c7b13840d8797e6c1c67010618d733b94626",
+      "l0b": "embed_lr"
+    },
+    "l0a": {
+      "wall_s": 141.1,
+      "n": 103,
+      "revision": "a219c7b13840d8797e6c1c67010618d733b94626",
+      "l0b": "embed_lr"
+    }
+  }
+}
