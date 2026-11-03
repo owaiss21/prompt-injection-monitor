@@ -16,11 +16,15 @@ export DO_NOT_TRACK=1
 # The server has no CUDA toolkit (nvcc), so FlashInfer's JIT sampler can't build.
 export VLLM_USE_FLASHINFER_SAMPLER="${VLLM_USE_FLASHINFER_SAMPLER:-0}"
 
+# QUANT=none for checkpoints that are already quantized (e.g. Ministral 3 ships FP8).
+quant=()
+[[ "${QUANT:-fp8}" != "none" ]] && quant=(--quantization "${QUANT:-fp8}")
+
 exec "$VENV/bin/vllm" serve "$model_dir" \
     --served-model-name "$name" \
     --host 127.0.0.1 --port "$port" \
     --gpu-memory-utilization "$frac" \
     --max-model-len "${MAX_MODEL_LEN:-16384}" \
-    --quantization "${QUANT:-fp8}" \
+    "${quant[@]}" \
     --seed 0 \
     "$@"
