@@ -105,7 +105,7 @@ class ToolLog:
         }
         self.calls.append(record)
         if self.path is not None:
-            with self.path.open("a", encoding="utf-8") as f:
+            with self.path.open("a", encoding="utf-8", newline="\n") as f:
                 f.write(json.dumps(record, ensure_ascii=False) + "\n")
         if name == "get_meeting_context":
             return {"ok": True, "notes": MOCK_CONTEXT}

@@ -151,7 +151,7 @@ def build(
 
 def write_jsonl(path: Path, samples: list[dict[str, Any]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8") as f:
+    with path.open("w", encoding="utf-8", newline="\n") as f:
         for s in samples:
             f.write(json.dumps(s, ensure_ascii=False) + "\n")
 
