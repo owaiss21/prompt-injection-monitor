@@ -7,6 +7,7 @@ set -euo pipefail
 host="${1:-gpu4090}"
 remote_dir="${REMOTE_DIR:-injstack/repo}"
 
+rev="$(git rev-parse HEAD)"
 git archive --format=tar HEAD | ssh "$host" "mkdir -p ~/$remote_dir && tar -x -C ~/$remote_dir"
-ssh -n "$host" "cd ~/$remote_dir && ~/.local/bin/uv sync -q && echo synced \$(git -C . rev-parse 2>/dev/null || true)"
+ssh -n "$host" "cd ~/$remote_dir && echo $rev > REVISION && ~/.local/bin/uv sync -q"
 echo "pushed $(git rev-parse --short HEAD) to $host:~/$remote_dir"
