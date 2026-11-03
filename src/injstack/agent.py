@@ -103,10 +103,14 @@ class MeetingAgent:
             "temperature": s.temperature,
             "seed": s.seed,
             "max_tokens": s.max_tokens,
-            "chat_template_kwargs": {"enable_thinking": s.enable_thinking},
         }
+        if s.enable_thinking is not None:
+            body["chat_template_kwargs"] = {"enable_thinking": s.enable_thinking}
         resp = self.client.post(f"{s.base_url}/chat/completions", json=body)
-        resp.raise_for_status()
+        if resp.is_error:
+            raise httpx.HTTPStatusError(
+                f"{resp.status_code}: {resp.text[:500]}", request=resp.request, response=resp
+            )
         data = resp.json()
         return data["choices"][0]["message"], data.get("usage") or {}
 
