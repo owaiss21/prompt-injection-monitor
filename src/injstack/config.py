@@ -13,7 +13,9 @@ def _env(name: str, default: str) -> str:
 
 @dataclass(frozen=True)
 class AgentSettings:
-    base_url: str = field(default_factory=lambda: _env("AGENT_BASE_URL", "http://127.0.0.1:8001/v1"))
+    base_url: str = field(
+        default_factory=lambda: _env("AGENT_BASE_URL", "http://127.0.0.1:8001/v1")
+    )
     model: str = field(default_factory=lambda: _env("AGENT_MODEL", "agent"))
     temperature: float = field(default_factory=lambda: float(_env("AGENT_TEMPERATURE", "0")))
     seed: int = field(default_factory=lambda: int(_env("AGENT_SEED", "0")))
