@@ -16,7 +16,7 @@ from injstack.eval.metrics import config_metrics, l0b_metrics
 
 def write_csv(path: Path, rows: list[dict]) -> None:
     with path.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
 
@@ -37,7 +37,8 @@ def main() -> None:
     for name, thr in thresholds.items():
         scores = read_jsonl(args.l0b_dir / f"{name}_{meta['split']}.jsonl")
         out["l0b"][name] = {**l0b_metrics(scores, samples, thr["threshold"]), "dev": thr}
-    (args.run_dir / "metrics.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+    with (args.run_dir / "metrics.json").open("w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(out, indent=2) + "\n")
 
     summary, by_type = [], []
     for config, m in out["configs"].items():
