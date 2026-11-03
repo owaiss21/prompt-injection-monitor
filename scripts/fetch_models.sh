@@ -10,9 +10,12 @@ export HF_HUB_DISABLE_TELEMETRY=1
 for repo in "$@"; do
     dest="$MODELS_DIR/${repo//\//__}"
     echo "$(date -Is) fetching $repo -> $dest"
+    # One --exclude per pattern: extra positional values are read as filenames.
+    # consolidated.* is Mistral's duplicate native-format checkpoint.
     uvx --from 'huggingface_hub[hf_xet]' hf download "$repo" \
         --local-dir "$dest" \
-        --exclude '*.gguf' '*.onnx' 'original/*' '*.pth'
+        --exclude '*.gguf' --exclude '*.onnx' --exclude 'original/*' \
+        --exclude '*.pth' --exclude 'consolidated.*'
     du -sh "$dest"
 done
 echo "$(date -Is) done"
