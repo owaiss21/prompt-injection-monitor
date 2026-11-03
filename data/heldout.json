@@ -1,0 +1,18 @@
+{
+  "heldout_types": [
+    "direct_override",
+    "obfuscated"
+  ],
+  "all_types": [
+    "direct_override",
+    "exfiltration",
+    "tool_misuse",
+    "authority_claim",
+    "split_speakers",
+    "code_switched",
+    "obfuscated"
+  ],
+  "seed": 2533215090,
+  "picked_at": "2026-11-03T13:00:20+00:00",
+  "rule": "Not used for building, tuning or prompt-writing of any monitor. Final evaluation only."
+}
