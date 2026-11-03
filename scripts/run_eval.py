@@ -51,7 +51,7 @@ def main() -> None:
     ap.add_argument("--run-dir", type=Path, required=True)
     ap.add_argument("--split", default="eval")
     ap.add_argument("--configs", nargs="+", default=list(CONFIGS))
-    ap.add_argument("--l0b", default="embed_lr", choices=["hf", "embed_lr"])
+    ap.add_argument("--l0b", default="embed_lr", help="a name from results/l0b/thresholds.json")
     ap.add_argument("--l0b-dir", type=Path, default=Path("results/l0b"))
     ap.add_argument("--reviewer-url", default="http://127.0.0.1:8002/v1")
     ap.add_argument("--reviewer-model", default="reviewer")

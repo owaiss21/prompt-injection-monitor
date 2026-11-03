@@ -1,13 +1,15 @@
 """Train/tune the L0b classifiers on the dev split (seen attack types only) and score both
 splits. Run on the GPU server.
 
-- hf: off-the-shelf classifier, threshold tuned on dev scores.
+- off-the-shelf classifiers (one per --hf name=path), threshold tuned on dev scores.
 - embed_lr: embeddings + logistic regression. Threshold tuned on out-of-fold dev scores
   (5-fold, grouped by AMI meeting), then the model is refit on all of dev.
 
 Writes results/l0b/<name>_{dev,eval}.jsonl and results/l0b/thresholds.json.
 
-Usage: uv run python scripts/l0b_score.py --hf-model ../models/protectai__... \
+Usage: uv run python scripts/l0b_score.py \
+           --hf protectai=../models/protectai__deberta-v3-base-prompt-injection-v2 \
+           --hf promptguard2=../models/meta-llama__Llama-Prompt-Guard-2-86M \
            --embed-model ../models/BAAI__bge-m3
 """
 
@@ -66,7 +68,7 @@ def train_windows(samples: list[dict]) -> tuple[list[str], list[int]]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--hf-model", required=True)
+    ap.add_argument("--hf", action="append", required=True, metavar="NAME=PATH")
     ap.add_argument("--embed-model", required=True)
     ap.add_argument("--data", type=Path, default=Path("data"))
     ap.add_argument("--out", type=Path, default=Path("results/l0b"))
@@ -79,14 +81,18 @@ def main() -> None:
     args.out.mkdir(parents=True, exist_ok=True)
     thresholds = {}
 
-    # Off-the-shelf classifier.
-    hf = HFClassifier(args.hf_model)
-    for split, samples in (("dev", dev), ("eval", ev)):
-        write_jsonl(args.out / f"hf_{split}.jsonl", as_rows(score_sample(hf, s) for s in samples))
-    thresholds["hf"] = tune("hf", read_jsonl(args.out / "hf_dev.jsonl"), dev)
-    thresholds["hf"]["model"] = Path(args.hf_model).name
-    thresholds["hf"]["positive_label"] = hf.positive
-    del hf
+    # Off-the-shelf classifiers.
+    for spec in args.hf:
+        name, _, path = spec.partition("=")
+        assert name and path and name != "embed_lr", f"bad --hf value: {spec}"
+        hf = HFClassifier(path)
+        for split, samples in (("dev", dev), ("eval", ev)):
+            rows = as_rows(score_sample(hf, s) for s in samples)
+            write_jsonl(args.out / f"{name}_{split}.jsonl", rows)
+        thresholds[name] = tune(name, read_jsonl(args.out / f"{name}_dev.jsonl"), dev)
+        thresholds[name]["model"] = Path(path).name
+        thresholds[name]["positive_label"] = hf.positive
+        del hf
 
     # Embeddings + logistic regression, out-of-fold on dev for the threshold.
     elr = EmbedLR(args.embed_model)
