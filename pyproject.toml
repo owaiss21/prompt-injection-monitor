@@ -11,6 +11,15 @@ dependencies = [
     "pydantic>=2.9",
 ]
 
+[project.optional-dependencies]
+# GPU-side extras: L0b classifiers and the activation probe. Installed on the server only.
+ml = [
+    "torch>=2.5",
+    "transformers>=4.46",
+    "sentence-transformers>=3.2",
+    "scikit-learn>=1.5",
+]
+
 [dependency-groups]
 dev = [
     "pytest>=8.3",
