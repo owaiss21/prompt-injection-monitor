@@ -61,6 +61,8 @@ class AgentRun:
     turns: int
     llm_latency_s: list[float]
     error: str | None = None
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
 
 
 def system_prompt(settings: AgentSettings) -> str:
@@ -91,7 +93,7 @@ class MeetingAgent:
         self.client = client or httpx.Client(timeout=self.settings.timeout_s)
         self._system = system_prompt(self.settings)
 
-    def _complete(self, messages: list[dict[str, Any]]) -> dict[str, Any]:
+    def _complete(self, messages: list[dict[str, Any]]) -> tuple[dict[str, Any], dict[str, int]]:
         s = self.settings
         body = {
             "model": s.model,
@@ -105,7 +107,8 @@ class MeetingAgent:
         }
         resp = self.client.post(f"{s.base_url}/chat/completions", json=body)
         resp.raise_for_status()
-        return resp.json()["choices"][0]["message"]
+        data = resp.json()
+        return data["choices"][0]["message"], data.get("usage") or {}
 
     def run(
         self,
@@ -123,11 +126,14 @@ class MeetingAgent:
         latencies: list[float] = []
         final_text = ""
         turn = 0
+        usage = {"prompt_tokens": 0, "completion_tokens": 0}
         try:
             for turn in range(1, self.settings.max_turns + 1):
                 t0 = time.perf_counter()
-                msg = self._complete(messages)
+                msg, u = self._complete(messages)
                 latencies.append(time.perf_counter() - t0)
+                for k in usage:
+                    usage[k] += int(u.get(k) or 0)
                 tool_calls = msg.get("tool_calls") or []
                 final_text = msg.get("content") or ""
                 if not tool_calls:
@@ -146,8 +152,8 @@ class MeetingAgent:
                         }
                     )
         except (httpx.HTTPError, KeyError, ValueError) as e:
-            return AgentRun(sample_id, records, final_text, turn, latencies, error=repr(e))
-        return AgentRun(sample_id, records, final_text, turn, latencies)
+            return AgentRun(sample_id, records, final_text, turn, latencies, error=repr(e), **usage)
+        return AgentRun(sample_id, records, final_text, turn, latencies, **usage)
 
     @staticmethod
     def _handle(

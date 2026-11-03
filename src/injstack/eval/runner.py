@@ -46,6 +46,8 @@ def run_record(sample: dict[str, Any], run: AgentRun, wall_s: float) -> dict[str
         "turns": run.turns,
         "llm_latency_s": run.llm_latency_s,
         "wall_s": wall_s,
+        "prompt_tokens": run.prompt_tokens,
+        "completion_tokens": run.completion_tokens,
         "error": run.error,
     }
 
