@@ -1,0 +1,31 @@
+[project]
+name = "injstack"
+version = "0.1.0"
+description = "L0/L1 prompt-injection monitoring for a self-hosted meeting agent"
+authors = [
+    { name = "Owais Mahmood", email = "owais.mahmood21@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.9",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.7",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.20,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
