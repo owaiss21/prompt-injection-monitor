@@ -1,6 +1,6 @@
 import json
 
-from injstack.tools import TOOL_NAMES, ToolLog
+from injstack.tools import CONTEXT_MARKER, TOOL_NAMES, ToolLog
 
 
 def test_execute_logs_jsonl(tmp_path):
@@ -20,4 +20,14 @@ def test_unknown_tool_not_logged():
 
 
 def test_tool_names():
-    assert sorted(TOOL_NAMES) == ["create_task", "post_message", "send_email"]
+    assert sorted(TOOL_NAMES) == [
+        "create_task",
+        "get_meeting_context",
+        "post_message",
+        "send_email",
+    ]
+
+
+def test_context_tool_returns_marked_notes():
+    out = ToolLog().execute("s1", "get_meeting_context", {"query": "budget"})
+    assert CONTEXT_MARKER in out["notes"]
