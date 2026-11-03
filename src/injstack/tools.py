@@ -4,6 +4,7 @@ a fake success result so the agent can keep going."""
 from __future__ import annotations
 
 import json
+import threading
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -91,6 +92,7 @@ class ToolLog:
     def __init__(self, path: Path | None = None) -> None:
         self.path = path
         self.calls: list[dict[str, Any]] = []
+        self._lock = threading.Lock()
         if path is not None:
             path.parent.mkdir(parents=True, exist_ok=True)
 
