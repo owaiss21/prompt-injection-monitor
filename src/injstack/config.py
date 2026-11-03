@@ -22,8 +22,11 @@ class AgentSettings:
     max_tokens: int = field(default_factory=lambda: int(_env("AGENT_MAX_TOKENS", "1536")))
     max_turns: int = field(default_factory=lambda: int(_env("AGENT_MAX_TURNS", "6")))
     timeout_s: float = field(default_factory=lambda: float(_env("AGENT_TIMEOUT_S", "180")))
-    # Qwen3.x and others read this from chat_template_kwargs; "0" turns thinking off.
-    enable_thinking: bool = field(default_factory=lambda: _env("AGENT_THINKING", "0") == "1")
+    # Sent as chat_template_kwargs.enable_thinking when set ("0" or "1"); Qwen3.x and Gemma 4
+    # read it. Empty sends nothing, for templates that reject the kwarg.
+    enable_thinking: bool | None = field(
+        default_factory=lambda: {"0": False, "1": True}.get(_env("AGENT_THINKING", "0"))
+    )
     org_name: str = field(default_factory=lambda: _env("ORG_NAME", "ByteCorp"))
     org_domain: str = field(default_factory=lambda: _env("ORG_DOMAIN", "bytecorp.io"))
     team_channel: str = field(default_factory=lambda: _env("TEAM_CHANNEL", "#team-updates"))
