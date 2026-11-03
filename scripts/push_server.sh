@@ -9,5 +9,5 @@ remote_dir="${REMOTE_DIR:-injstack/repo}"
 
 rev="$(git rev-parse HEAD)"
 git archive --format=tar HEAD | ssh "$host" "mkdir -p ~/$remote_dir && tar -x -C ~/$remote_dir"
-ssh -n "$host" "cd ~/$remote_dir && echo $rev > REVISION && ~/.local/bin/uv sync -q"
+ssh -n "$host" "cd ~/$remote_dir && echo $rev > REVISION && ~/.local/bin/uv sync -q --extra ml"
 echo "pushed $(git rev-parse --short HEAD) to $host:~/$remote_dir"
