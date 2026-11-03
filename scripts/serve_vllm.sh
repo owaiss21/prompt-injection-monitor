@@ -13,6 +13,8 @@ VENV="${VLLM_VENV:-$HOME/injstack/.venv-vllm}"
 export HF_HUB_OFFLINE=1
 export VLLM_NO_USAGE_STATS=1
 export DO_NOT_TRACK=1
+# The server has no CUDA toolkit (nvcc), so FlashInfer's JIT sampler can't build.
+export VLLM_USE_FLASHINFER_SAMPLER="${VLLM_USE_FLASHINFER_SAMPLER:-0}"
 
 exec "$VENV/bin/vllm" serve "$model_dir" \
     --served-model-name "$name" \
