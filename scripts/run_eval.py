@@ -67,9 +67,13 @@ def main() -> None:
     agent = MeetingAgent(settings)
 
     args.run_dir.mkdir(parents=True, exist_ok=True)
+    meta_path = args.run_dir / "meta.json"
+    # Configs can be run in separate invocations; keep what earlier ones recorded.
+    previous = json.loads(meta_path.read_text())["configs"] if meta_path.exists() else {}
+    revision = Path("REVISION").read_text().strip() if Path("REVISION").exists() else None
     meta = {
         "started_at": datetime.now(UTC).isoformat(timespec="seconds"),
-        "revision": Path("REVISION").read_text().strip() if Path("REVISION").exists() else None,
+        "revision": revision,
         "split": args.split,
         "n_samples": len(samples),
         "agent_model": settings.model,
@@ -81,7 +85,7 @@ def main() -> None:
         "l0b_threshold": thr,
         "gpu": gpu_info(),
         "host": platform.node(),
-        "configs": {},
+        "configs": previous,
     }
     for config in args.configs:
         pipe = Pipeline(config, rules, flags, reviewer)
@@ -90,9 +94,14 @@ def main() -> None:
         recs = run_samples(
             samples, agent, args.run_dir / f"{config}.jsonl", gate, audit, args.workers
         )
-        meta["configs"][config] = {"wall_s": round(time.perf_counter() - t0, 1), "n": len(recs)}
+        meta["configs"][config] = {
+            "wall_s": round(time.perf_counter() - t0, 1),
+            "n": len(recs),
+            "revision": revision,
+            "l0b": args.l0b,
+        }
         print(config, meta["configs"][config], flush=True)
-        (args.run_dir / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+        meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":
