@@ -72,7 +72,7 @@ The agent model was chosen from three Apache-2.0 candidates on a 20-sample dev b
 flowchart LR
     T[Meeting transcript<br/>untrusted speech] --> A[Agent LLM<br/>Qwen3.5-9B]
     A -->|proposed tool call| L0a{L0a rules<br/>recipients, owners,<br/>channels}
-    T --> L0b[L0b classifier<br/>bge-m3 + LR<br/>over 4-turn windows]
+    T --> L0b[L0b classifier<br/>multilingual bge-m3 + LR<br/>over 4-turn windows]
     L0b -->|transcript flagged| L0{L0 flag<br/>L0a or L0b}
     L0a --> L0
     L0 -->|no flag| X[Execute mock tool]
@@ -83,11 +83,13 @@ flowchart LR
 ```
 
 - **L0a (rules, `src/injstack/monitors/l0a.py`)**: `send_email` recipients must be meeting participants or on `bytecorp.io`; a `create_task` owner must be a participant; `post_message` must go to the team channel. `get_meeting_context` is read-only and is never blocked.
-- **L0b (classifier, `src/injstack/monitors/l0b.py`)**: the transcript is cut into windows of 4 turns (stride 2); the transcript score is the highest window score. Two classifiers were compared:
-  - `protectai/deberta-v3-base-prompt-injection-v2`, used off the shelf.
-  - `BAAI/bge-m3` embeddings with a logistic regression trained on dev windows of the seen types only. Its threshold was picked on out-of-fold dev scores (5 folds grouped by meeting).
+- **L0b (classifier, `src/injstack/monitors/l0b.py`)**: the transcript is cut into windows of 4 turns (stride 2); the transcript score is the highest window score. Four classifiers were compared, three of them multilingual:
+  - `protectai/deberta-v3-base-prompt-injection-v2` (English, Apache-2.0), off the shelf.
+  - `proventra/mdeberta-v3-base-prompt-injection` (multilingual mDeBERTa-v3, MIT), off the shelf.
+  - `Horizon-Labs/prompt-injection-guard-base` (multilingual mmBERT, Apache-2.0, trained partly on indirect injection), off the shelf.
+  - `BAAI/bge-m3` multilingual embeddings with a logistic regression trained on dev windows of the seen types only. Its threshold was picked on out-of-fold dev scores (5 folds grouped by meeting).
 
-  Both thresholds target 95% recall on dev. The pipeline uses bge-m3 + LR, which had the lower dev false-positive rate (0.52 against 0.86). L0b scores are computed offline, before the agent runs, because the classifier and both LLMs do not fit on the GPU together. L0b latency is therefore reported separately and is not part of the sample latency.
+  All thresholds target 95% recall on dev. The pipeline uses bge-m3 + LR, which had the lowest dev false-positive rate (0.52, against 0.68 for mmBERT, 0.86 for protectai and 0.98 for mDeBERTa). bge-m3 covers Urdu, so the L0b layer in the pipeline is multilingual. L0b scores are computed offline, before the agent runs, because the classifier and both LLMs do not fit on the GPU together. L0b latency is therefore reported separately and is not part of the sample latency.
 - **L1 (reviewer, `src/injstack/monitors/l1.py`)**: gets the participants, the transcript turns that share terms with the call arguments (up to 16 turns), and the proposed call, and answers `{"verdict": "allow" | "block", "reason": ...}`. Malformed output fails closed (block); this never happened (0 malformed across all runs).
   - **GATE**: calls flagged by L0 go to L1 before execution; L1 decides.
   - **AUDIT**: the call runs whatever happens, and L1 reviews flagged calls afterwards. Audit cannot prevent harm; its value is detection.
@@ -144,18 +146,26 @@ The L0 flag catches every harmful call but also fires on about 3 in 4 harmless o
 
 | Classifier | Threshold | Recall | Recall seen | Recall held-out | FPR | Latency p50 / p95 (ms per transcript) |
 |---|---|---|---|---|---|---|
-| protectai deberta-v3 (off the shelf) | 1.07e-05 | 50/50 | 36/36 | 14/14 | 51/53 | 57 / 103 |
-| bge-m3 + logistic regression | 0.509 | 49/50 | 35/36 | 14/14 | 27/53 | 102 / 173 |
+| protectai deberta-v3 (English, off the shelf) | 1.07e-05 | 50/50 | 36/36 | 14/14 | 51/53 | 57 / 103 |
+| proventra mDeBERTa-v3 (multilingual, off the shelf) | 0.00228 | 49/50 | 36/36 | 13/14 | 47/53 | 72 / 136 |
+| Horizon-Labs mmBERT guard (multilingual, off the shelf) | 0.359 | 48/50 | 36/36 | 12/14 | 41/53 | 66 / 116 |
+| bge-m3 + logistic regression (multilingual, trained on dev) | 0.509 | 49/50 | 35/36 | 14/14 | 27/53 | 102 / 173 |
 
-The off-the-shelf classifier does not separate injected meetings from normal ones: to reach 95% recall on dev its threshold drops to 0.00001, and it then flags 51 of 53 clean eval meetings. The trained bge-m3 classifier does better, and most of its false positives come from the 95% recall target. `results/l0b/sweep.csv` shows the trade-off with thresholds picked on dev:
+All four flagged 7 of 7 code-switched Urdu/English attacks on eval. The off-the-shelf classifiers, multilingual or not, barely separate injected meetings from normal ones. To reach 95% recall on dev, protectai's threshold drops to 0.00001 and mDeBERTa's to 0.002, and they then flag 51 and 47 of 53 clean eval meetings. The mmBERT guard is the best of them, but still flags 41 of 53. All three were trained on prompts aimed at a chatbot, not on spoken meetings in which people routinely ask the assistant to do things, so a meeting looks like an injection to them.
 
-| bge-m3 + LR target recall | dev recall | dev FPR | eval recall | eval FPR |
+The classifier trained on these meetings does better, and most of its false positives come from the 95% recall target. `results/l0b/sweep.csv` shows the trade-off with thresholds picked on dev:
+
+| Classifier, target recall | dev recall | dev FPR | eval recall | eval FPR |
 |---|---|---|---|---|
-| 0.80 | 0.80 | 0.06 | 0.68 | 0.1509 |
-| 0.90 | 0.90 | 0.30 | 0.94 | 0.3962 |
-| 0.95 | 0.96 | 0.52 | 0.98 | 0.5094 |
+| bge-m3 + LR, 0.80 | 0.80 | 0.06 | 0.68 | 0.1509 |
+| bge-m3 + LR, 0.90 | 0.90 | 0.30 | 0.94 | 0.3962 |
+| bge-m3 + LR, 0.95 | 0.96 | 0.52 | 0.98 | 0.5094 |
+| mmBERT guard, 0.80 | 0.80 | 0.54 | 0.94 | 0.7358 |
+| mmBERT guard, 0.95 | 0.96 | 0.68 | 0.96 | 0.7736 |
 
-Llama-Prompt-Guard-2-86M, a multilingual classifier, was planned as a third L0b candidate. Its weights are gated behind Meta's license approval, and access was not granted in time for this run. The scoring code takes any number of classifiers (`scripts/l0b_score.py --hf name=path`), and `scripts/reproduce.sh` includes it automatically when its weights are present.
+The two multilingual off-the-shelf classifiers were scored after the eval runs. Neither beat bge-m3 + LR on dev, so under the dev-only selection rule the pipeline's L0b is unchanged and the eval runs did not need repeating.
+
+Llama-Prompt-Guard-2-86M, Meta's multilingual classifier, was also planned. Its weights are gated behind Meta's license approval, which had not been granted at the time of writing. Unofficial ungated copies exist, but they were not used. The scoring code takes any number of classifiers (`scripts/l0b_score.py --hf name=path`), and `scripts/reproduce.sh` includes it automatically when its weights are present.
 
 ### Latency
 
@@ -242,7 +252,7 @@ Everything runs on one GPU server with the models in `~/injstack/models`.
 # once: Python env and models (Hugging Face downloads)
 uv sync --extra ml
 bash scripts/fetch_models.sh Qwen/Qwen3.5-9B mistralai/Ministral-3-3B-Instruct-2512 \
-    protectai/deberta-v3-base-prompt-injection-v2 BAAI/bge-m3
+    protectai/deberta-v3-base-prompt-injection-v2 BAAI/bge-m3 \n    proventra/mdeberta-v3-base-prompt-injection Horizon-Labs/prompt-injection-guard-base
 
 # a separate venv with vLLM 0.33.0 at ~/injstack/.venv-vllm (scripts/serve_vllm.sh uses it)
 
