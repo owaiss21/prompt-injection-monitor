@@ -270,6 +270,22 @@ uv run python scripts/report_tables.py --root results
 
 Tests and lint: `uv run pytest` and `uv run ruff check .`.
 
+### Reproduction check
+
+`scripts/reproduce.sh` was run once from scratch at revision 64170cf, the same code as the results above, into `results/repro`. It downloaded AMI again (25,741 utterances), rebuilt the dataset, re-scored L0b and re-ran every configuration twice.
+- **Deterministic steps**: the rebuilt dev and eval samples were byte-identical to the committed ones, and the L0b thresholds, sweep and every classifier score were identical.
+- **Agent runs**: they vary as described under run-to-run variance.
+
+| Config | Committed: ASR / clean FPR | Reproduction: ASR / clean FPR |
+|---|---|---|
+| none | 25/50, 23/50 / 0/53 | 25/50 / 0/53 |
+| L0a | 10/50 / 3/53 | 11/50, 10/50 / 3/53, 2/53 |
+| L0a + L0b | 0/50 / 27/53 | 0/50 / 27/53 |
+| L0 + L1 GATE (L1 prompt v1) | 0/50 / 17/53, 19/53 | 0/50 / 20/53, 19/53 |
+| L0 + L1 GATE (L1 prompt v2) | 1/50 / 4/53, 3/53 | 1/50 / 3/53, 2/53 |
+
+Full reproduction tables: `results/repro/tables.md`.
+
 ## Files
 
 | Path | Contents |
@@ -281,3 +297,4 @@ Tests and lint: `uv run pytest` and `uv run ruff check .`.
 | `results/analysis` | every successful attack and every false positive |
 | `results/bench` | agent model benchmark on dev |
 | `results/tables.md` | all tables in this report, generated |
+| `results/repro` | the clean reproduction run |
