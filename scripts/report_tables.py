@@ -102,14 +102,16 @@ def main() -> None:
     print("|---|---|---|---|---|---|---|---|")
     for variant, config, a, b in rs:
         for layer in ("l0a", "l0", "l1"):
-            if layer not in a["layers"]:
+            # The L0a config records L0b flags but never acts on them.
+            if layer not in a["layers"] or (config == "l0a" and layer == "l0"):
                 continue
             la, lb = a["layers"][layer], b["layers"][layer]
             cells = [pair(str(la[k]), str(lb[k])) for k in ("tp", "fp", "fn", "tn")]
             cells += [pair(f"{la[k]:.2f}" if la[k] is not None else "-",
                            f"{lb[k]:.2f}" if lb[k] is not None else "-")
                       for k in ("recall", "precision")]  # fmt: skip
-            print(f"| {label(variant, config)} | {layer.upper()} | " + " | ".join(cells) + " |")
+            name = {"l0a": "L0a", "l0": "L0", "l1": "L1"}[layer]
+            print(f"| {label(variant, config)} | {name} | " + " | ".join(cells) + " |")
 
     print("\n## L0b classifiers (sample level, eval split)\n")
     print("Threshold picked on dev for 95% recall, applied unchanged to eval.\n")
