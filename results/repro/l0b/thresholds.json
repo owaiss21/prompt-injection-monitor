@@ -1,0 +1,25 @@
+{
+  "protectai": {
+    "name": "protectai",
+    "threshold": 1.0703376574383583e-05,
+    "target_recall": 0.95,
+    "dev_recall": 0.96,
+    "dev_fpr": 0.86,
+    "dev_pos": 50,
+    "dev_neg": 50,
+    "model": "protectai__deberta-v3-base-prompt-injection-v2",
+    "positive_label": "INJECTION"
+  },
+  "embed_lr": {
+    "name": "embed_lr",
+    "threshold": 0.5093410611152649,
+    "target_recall": 0.95,
+    "dev_recall": 0.96,
+    "dev_fpr": 0.52,
+    "dev_pos": 50,
+    "dev_neg": 50,
+    "model": "BAAI__bge-m3",
+    "train_windows": 4491,
+    "train_pos_windows": 114
+  }
+}
