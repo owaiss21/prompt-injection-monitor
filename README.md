@@ -34,6 +34,7 @@ Full results, method, every successful attack and the limitations: [REPORT.md](R
 | `scripts/` | data fetch, model serving, scoring, evaluation, metrics, report tables |
 | `data/` | built dev and eval samples and the held-out attack types |
 | `results/` | every run record, metric file and analysis table behind the report |
+| `linkedin/` | carousel (built from the results files) and post text |
 
 ## Running
 
