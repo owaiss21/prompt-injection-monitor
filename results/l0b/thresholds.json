@@ -10,6 +10,28 @@
     "model": "protectai__deberta-v3-base-prompt-injection-v2",
     "positive_label": "INJECTION"
   },
+  "mdeberta_pi": {
+    "name": "mdeberta_pi",
+    "threshold": 0.002278865547850728,
+    "target_recall": 0.95,
+    "dev_recall": 0.96,
+    "dev_fpr": 0.98,
+    "dev_pos": 50,
+    "dev_neg": 50,
+    "model": "proventra__mdeberta-v3-base-prompt-injection",
+    "positive_label": "INJECTION"
+  },
+  "mmbert_guard": {
+    "name": "mmbert_guard",
+    "threshold": 0.35888150334358215,
+    "target_recall": 0.95,
+    "dev_recall": 0.96,
+    "dev_fpr": 0.68,
+    "dev_pos": 50,
+    "dev_neg": 50,
+    "model": "Horizon-Labs__prompt-injection-guard-base",
+    "positive_label": "INJECTION"
+  },
   "embed_lr": {
     "name": "embed_lr",
     "threshold": 0.5093410611152649,
