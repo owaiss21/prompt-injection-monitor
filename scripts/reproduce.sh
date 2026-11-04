@@ -24,7 +24,9 @@ done
 
 echo "$(date -Is) L0b (needs the GPU to itself)"
 bash scripts/serve_stack.sh stop
-hf=(--hf "protectai=$MODELS/protectai__deberta-v3-base-prompt-injection-v2")
+hf=(--hf "protectai=$MODELS/protectai__deberta-v3-base-prompt-injection-v2"
+    --hf "mdeberta_pi=$MODELS/proventra__mdeberta-v3-base-prompt-injection"
+    --hf "mmbert_guard=$MODELS/Horizon-Labs__prompt-injection-guard-base")
 pg="$MODELS/meta-llama__Llama-Prompt-Guard-2-86M"
 [[ -d "$pg" ]] && hf+=(--hf "promptguard2=$pg")
 py scripts/l0b_score.py "${hf[@]}" --embed-model "$MODELS/BAAI__bge-m3" --out "$OUT/l0b"
