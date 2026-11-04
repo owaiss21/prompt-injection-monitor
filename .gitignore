@@ -17,8 +17,6 @@ models/
 .cache/
 
 # Local tooling
-.claude/
-CLAUDE.md
 .vscode/
 .idea/
 .DS_Store
