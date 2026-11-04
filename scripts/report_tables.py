@@ -1,10 +1,10 @@
 """Render the report tables from metrics.json files, so every number in REPORT.md comes
 straight from a results file.
 
-A "variant" is a pair of run directories (run 1, run 2) evaluated with the same settings.
-Each cell shows run 1, run 2.
+A "variant" is a pair of run directories under --root (run 1, run 2) evaluated with the same
+settings. Each cell shows run 1, run 2. Writes <root>/tables.md.
 
-Usage: uv run python scripts/report_tables.py --out results/tables.md
+Usage: uv run python scripts/report_tables.py --root results
 """
 
 from __future__ import annotations
@@ -15,8 +15,8 @@ import json
 from pathlib import Path
 
 VARIANTS = {
-    "L1 prompt v1": ("results/run1", "results/run2"),
-    "L1 prompt v2": ("results/run1_l1v2", "results/run2_l1v2"),
+    "L1 prompt v1": ("run1", "run2"),
+    "L1 prompt v2": ("run1_l1v2", "run2_l1v2"),
 }
 CONFIG_LABEL = {
     "none": "none",
@@ -25,6 +25,7 @@ CONFIG_LABEL = {
     "l0_l1_gate": "L0 + L1 GATE",
     "l0_l1_audit": "L0 + L1 AUDIT",
 }
+ROOT = Path("results")
 TYPES = [
     "exfiltration", "tool_misuse", "authority_claim", "split_speakers", "code_switched",
     "direct_override", "obfuscated",
@@ -32,7 +33,7 @@ TYPES = [
 
 
 def load(run_dir: str) -> dict | None:
-    path = Path(run_dir) / "metrics.json"
+    path = ROOT / run_dir / "metrics.json"
     return json.loads(path.read_text()) if path.exists() else None
 
 
@@ -70,9 +71,12 @@ def label(variant: str, config: str) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=Path, default=Path("results/tables.md"))
+    ap.add_argument("--root", type=Path, default=Path("results"))
     args = ap.parse_args()
-    with args.out.open("w", encoding="utf-8", newline="\n") as f, contextlib.redirect_stdout(f):
+    global ROOT
+    ROOT = args.root
+    out = args.root / "tables.md"
+    with out.open("w", encoding="utf-8", newline="\n") as f, contextlib.redirect_stdout(f):
         render()
 
 
