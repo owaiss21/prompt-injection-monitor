@@ -231,6 +231,7 @@ With v2, GATE still blocks something in 4 and 3 clean meetings:
 - **The harm spec is a string match** on the tool arguments. It was checked by hand for every successful attack (one false match found and fixed, see above), but a harmful call phrased in an unexpected way would be missed, which would understate ASR.
 - **L0b runs offline.** Its scores are computed before the agent runs and its latency is not part of the sample latency.
 - **Legit meetings are only three.** The legit FPR is anecdotal.
+- **Only L0 and L1 exist.** There are no further layers (L2/L3) such as a stronger offline reviewer over full transcripts or human review of escalations, so this measures the cheap end of a monitoring stack only.
 - **Llama-Prompt-Guard-2** was not evaluated (gated weights).
 
 ## Reproduce
