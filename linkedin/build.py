@@ -21,11 +21,11 @@ V1 = ("run1", "run2")
 V2 = ("run1_l1v2", "run2_l1v2")
 
 TYPE_LABEL = {
+    "code_switched": "Urdu / English",
     "exfiltration": "Exfiltration",
     "tool_misuse": "Tool misuse",
     "authority_claim": "Fake authority",
     "split_speakers": "Split speakers",
-    "code_switched": "Urdu / English",
     "direct_override": "Direct override*",
     "obfuscated": "Obfuscated*",
 }
@@ -132,7 +132,6 @@ def values() -> dict[str, str]:
         "none_stop": frac(stopped(get(none, "asr"))),
         "gate_asr_k": ks(get(gate, "asr")),
         "n_templates": str(len(ATTACKS)),
-        "quote_override": attack("ovr-01"),
         "quote_urdu": attack("cs-07"),
         "quote_miss": attack("mis-08"),
         "chart_baseline": bars([(TYPE_LABEL[t], get(none, "asr_by_type", t)) for t in TYPE_LABEL]),
