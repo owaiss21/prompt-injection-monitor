@@ -1,7 +1,7 @@
 <section class="slide hook">
   <header><span>PROMPT INJECTION / MEETING AGENT</span><span>01/10</span></header>
   <main>
-    <p class="kicker">A mini OpenAI-style agent-monitoring stack</p>
+    <p class="kicker">A mini version of OpenAI's agent monitoring stack</p>
     <h1>Can someone hijack our meeting agent just by talking, in Urdu?</h1>
     <p class="sub">Without the stack, it obeyed in about half of {n_attacked} attacked meetings, Roman Urdu as often as English. With it, <em>{gate_asr_k} of {n_attacked}</em>.</p>
   </main>
@@ -69,14 +69,14 @@
 <section class="slide">
   <header><span>PROMPT INJECTION / MEETING AGENT</span><span>06/10</span></header>
   <main>
-    <p class="kicker">The guard, after OpenAI's agent monitoring</p>
+    <p class="kicker">After OpenAI's agent monitoring stack</p>
     <h2>Cheap checks on everything. An LLM only on what they flag.</h2>
     <div class="funnel">
       <div class="tier t1"><b>L0a</b><span>Rules on every tool call: recipients, task owners, channels</span></div>
       <div class="tier t2"><b>L0b</b><span>Multilingual classifier per transcript: bge-m3 + logistic regression</span></div>
       <div class="tier t3"><b>L1</b><span>Ministral-3-3B reviews flagged calls before they run</span></div>
     </div>
-    <p class="note">Layering follows OpenAI's write-up on monitoring their internal coding agents, aimed here at injected speech. All open&#8209;weight models, one RTX&nbsp;4090.</p>
+    <p class="note">A mini version of OpenAI's agent monitoring stack (Oct 2026), aimed here at injected speech. All open&#8209;weight models, one RTX&nbsp;4090.</p>
   </main>
   <footer>{footer}</footer>
 </section>

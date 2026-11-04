@@ -170,3 +170,4 @@ table.layers { width: 100%; border-collapse: collapse; font-variant-numeric: tab
 
 .hook main { gap: 56px; }
 .hook h1 { font-size: 84px; }
+.hook .kicker { font-size: 29px; white-space: nowrap; }
