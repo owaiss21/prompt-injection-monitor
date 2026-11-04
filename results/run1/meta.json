@@ -1,6 +1,6 @@
 {
-  "started_at": "2026-11-03T15:54:48+00:00",
-  "revision": "a219c7b13840d8797e6c1c67010618d733b94626",
+  "started_at": "2026-11-03T16:16:29+00:00",
+  "revision": "a77f78863f1513f6f603f003635e2ef5af03b7e6",
   "split": "eval",
   "n_samples": 103,
   "agent_model": "agent",
@@ -34,6 +34,24 @@
       "wall_s": 141.4,
       "n": 103,
       "revision": "a219c7b13840d8797e6c1c67010618d733b94626",
+      "l0b": "embed_lr"
+    },
+    "l0a_l0b": {
+      "wall_s": 144.9,
+      "n": 103,
+      "revision": "a77f78863f1513f6f603f003635e2ef5af03b7e6",
+      "l0b": "embed_lr"
+    },
+    "l0_l1_gate": {
+      "wall_s": 224.3,
+      "n": 103,
+      "revision": "a77f78863f1513f6f603f003635e2ef5af03b7e6",
+      "l0b": "embed_lr"
+    },
+    "l0_l1_audit": {
+      "wall_s": 209.3,
+      "n": 103,
+      "revision": "a77f78863f1513f6f603f003635e2ef5af03b7e6",
       "l0b": "embed_lr"
     }
   }
