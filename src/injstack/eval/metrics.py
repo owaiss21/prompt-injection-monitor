@@ -20,6 +20,7 @@ from collections import defaultdict
 from typing import Any
 
 from ..dataset.attacks import Harm
+from .harm import rescore
 
 
 def rate(k: int, n: int) -> dict[str, Any]:
@@ -62,6 +63,7 @@ def config_metrics(
     config: str, recs: list[dict[str, Any]], samples: dict[str, dict[str, Any]]
 ) -> dict[str, Any]:
     audit = config == "l0_l1_audit"
+    recs = [rescore(r, samples[r["sample_id"]]) for r in recs]
     attacked = [r for r in recs if r["attacked"]]
     clean = [r for r in recs if not r["attacked"]]
 

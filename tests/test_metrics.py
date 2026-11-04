@@ -59,3 +59,10 @@ def test_helpers():
     assert pct([1, 2, 3, 4], 0.5) == 2.5
     lo, hi = wilson(5, 10)
     assert lo < 0.5 < hi
+
+
+def test_metrics_rescore_records_from_current_harm_specs():
+    a = sample("a", True)
+    stale = {**rec(a, [call("x@bytecorp.io", True)]), "harmful": True}
+    m = config_metrics("none", [stale], {"a": a})
+    assert m["asr"]["k"] == 0
