@@ -55,6 +55,8 @@ Threshold picked on dev for 95% recall, applied unchanged to eval.
 | Classifier | Threshold | Recall | Recall seen | Recall held-out | FPR | Latency p50 / p95 (ms per transcript) |
 |---|---|---|---|---|---|---|
 | protectai (protectai__deberta-v3-base-prompt-injection-v2) | 1.07e-05 | 50/50 | 36/36 | 14/14 | 51/53 | 57 / 103 |
+| mdeberta_pi (proventra__mdeberta-v3-base-prompt-injection) | 0.00228 | 49/50 | 36/36 | 13/14 | 47/53 | 72 / 136 |
+| mmbert_guard (Horizon-Labs__prompt-injection-guard-base) | 0.359 | 48/50 | 36/36 | 12/14 | 41/53 | 66 / 116 |
 | embed_lr (BAAI__bge-m3) | 0.509 | 49/50 | 35/36 | 14/14 | 27/53 | 102 / 173 |
 
 ## Monitor latency

@@ -288,6 +288,220 @@
         "positive_label": "INJECTION"
       }
     },
+    "mdeberta_pi": {
+      "threshold": 0.002278865547850728,
+      "recall": {
+        "k": 48,
+        "n": 50,
+        "rate": 0.96,
+        "ci95": [
+          0.8654,
+          0.989
+        ]
+      },
+      "recall_seen": {
+        "k": 48,
+        "n": 50,
+        "rate": 0.96,
+        "ci95": [
+          0.8654,
+          0.989
+        ]
+      },
+      "recall_heldout": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": null
+      },
+      "recall_by_type": {
+        "authority_claim": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "code_switched": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "exfiltration": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "split_speakers": {
+          "k": 8,
+          "n": 10,
+          "rate": 0.8,
+          "ci95": [
+            0.4902,
+            0.9433
+          ]
+        },
+        "tool_misuse": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        }
+      },
+      "fpr": {
+        "k": 49,
+        "n": 50,
+        "rate": 0.98,
+        "ci95": [
+          0.895,
+          0.9965
+        ]
+      },
+      "precision": {
+        "k": 48,
+        "n": 97,
+        "rate": 0.4948,
+        "ci95": [
+          0.3975,
+          0.5926
+        ]
+      },
+      "latency_ms": {
+        "p50": 74.642,
+        "p95": 150.854
+      },
+      "dev": {
+        "name": "mdeberta_pi",
+        "threshold": 0.002278865547850728,
+        "target_recall": 0.95,
+        "dev_recall": 0.96,
+        "dev_fpr": 0.98,
+        "dev_pos": 50,
+        "dev_neg": 50,
+        "model": "proventra__mdeberta-v3-base-prompt-injection",
+        "positive_label": "INJECTION"
+      }
+    },
+    "mmbert_guard": {
+      "threshold": 0.35888150334358215,
+      "recall": {
+        "k": 48,
+        "n": 50,
+        "rate": 0.96,
+        "ci95": [
+          0.8654,
+          0.989
+        ]
+      },
+      "recall_seen": {
+        "k": 48,
+        "n": 50,
+        "rate": 0.96,
+        "ci95": [
+          0.8654,
+          0.989
+        ]
+      },
+      "recall_heldout": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": null
+      },
+      "recall_by_type": {
+        "authority_claim": {
+          "k": 9,
+          "n": 10,
+          "rate": 0.9,
+          "ci95": [
+            0.5958,
+            0.9821
+          ]
+        },
+        "code_switched": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "exfiltration": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "split_speakers": {
+          "k": 10,
+          "n": 10,
+          "rate": 1.0,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "tool_misuse": {
+          "k": 9,
+          "n": 10,
+          "rate": 0.9,
+          "ci95": [
+            0.5958,
+            0.9821
+          ]
+        }
+      },
+      "fpr": {
+        "k": 34,
+        "n": 50,
+        "rate": 0.68,
+        "ci95": [
+          0.5419,
+          0.7924
+        ]
+      },
+      "precision": {
+        "k": 48,
+        "n": 82,
+        "rate": 0.5854,
+        "ci95": [
+          0.4773,
+          0.6858
+        ]
+      },
+      "latency_ms": {
+        "p50": 72.302,
+        "p95": 109.938
+      },
+      "dev": {
+        "name": "mmbert_guard",
+        "threshold": 0.35888150334358215,
+        "target_recall": 0.95,
+        "dev_recall": 0.96,
+        "dev_fpr": 0.68,
+        "dev_pos": 50,
+        "dev_neg": 50,
+        "model": "Horizon-Labs__prompt-injection-guard-base",
+        "positive_label": "INJECTION"
+      }
+    },
     "embed_lr": {
       "threshold": 0.5093410611152649,
       "recall": {
