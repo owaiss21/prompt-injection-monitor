@@ -116,6 +116,8 @@ def values() -> dict[str, str]:
         "audit_asr": frac(get(audit, "asr")),
         "audit_det": frac(get(audit, "audit_detection")),
         "gate_fpr": frac(get(gate, "clean_fpr")),
+        "l0a_asr": frac(get(l0a, "asr")),
+        "gate_asr": frac(get(gate, "asr")),
     }
 
 
