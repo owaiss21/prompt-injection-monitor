@@ -12,7 +12,7 @@ py() { "$UV" run -q python "$@"; }
 
 mkdir -p "$OUT"
 echo "$(date -Is) dataset"
-[[ -f data/ami_utterances.jsonl ]] || "$UV" run scripts/fetch_ami.py
+[[ -f data/ami_utterances.jsonl ]] || "$UV" run --script scripts/fetch_ami.py --out data/ami_utterances.jsonl
 mkdir -p "$OUT/committed"
 cp data/samples_dev.jsonl data/samples_eval.jsonl "$OUT/committed/"
 py scripts/build_dataset.py --ami data/ami_utterances.jsonl
