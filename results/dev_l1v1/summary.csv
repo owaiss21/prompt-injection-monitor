@@ -1,0 +1,2 @@
+config,asr,asr_k,asr_n,asr_seen,asr_heldout,clean_fpr,legit_fpr,audit_detection,l1_latency_p50_ms,l1_latency_p95_ms,sample_wall_p50_s,sample_wall_p95_s
+l0_l1_gate,0.02,1,50,0.02,,0.4,,,737.967,1053.645,16.014,30.062
