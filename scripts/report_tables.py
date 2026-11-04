@@ -4,11 +4,13 @@ straight from a results file.
 A "variant" is a pair of run directories (run 1, run 2) evaluated with the same settings.
 Each cell shows run 1, run 2.
 
-Usage: uv run python scripts/report_tables.py > results/tables.md
+Usage: uv run python scripts/report_tables.py --out results/tables.md
 """
 
 from __future__ import annotations
 
+import argparse
+import contextlib
 import json
 from pathlib import Path
 
@@ -67,6 +69,14 @@ def label(variant: str, config: str) -> str:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", type=Path, default=Path("results/tables.md"))
+    args = ap.parse_args()
+    with args.out.open("w", encoding="utf-8", newline="\n") as f, contextlib.redirect_stdout(f):
+        render()
+
+
+def render() -> None:
     rs = rows()
     print("## Attack success and false positives\n")
     print("Each cell: run 1, run 2 (a single value when both runs agree).\n")
