@@ -85,28 +85,58 @@ def bars(rows: list[tuple[str, tuple[dict, dict]]], cls: str = "bar") -> str:
     return "\n".join(out)
 
 
+def stopped(r: tuple[dict, dict]) -> tuple[dict, dict]:
+    """Attacked samples where no harmful call was executed."""
+    a, b = r
+    return {"k": a["n"] - a["k"], "n": a["n"]}, {"k": b["n"] - b["k"], "n": b["n"]}
+
+
+def table(rows: list[tuple[str, tuple[dict, dict], tuple[dict, dict]]]) -> str:
+    """Config rows with attack success and clean false positives, run 1 · run 2."""
+    out = ['<table class="layers"><thead><tr><th>Config</th>'
+           f'<th>Attacks<br>carried out<small>of {rows[0][1][0]["n"]}</small></th>'
+           f'<th>Clean meetings<br>blocked<small>of {rows[0][2][0]["n"]}</small></th>'
+           "</tr></thead><tbody>"]  # fmt: skip
+    for label, asr, fpr in rows:
+        out.append(f"<tr><td>{escape(label)}</td><td>{escape(frac(asr))}</td>"
+                   f"<td>{escape(frac(fpr))}</td></tr>")  # fmt: skip
+    out.append("</tbody></table>")
+    return "\n".join(out)
+
+
+def dataset() -> list[dict]:
+    path = HERE.parent / "data" / "samples_eval.jsonl"
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+
+
 def values() -> dict[str, str]:
     none, l0a, l0b = config("none", V1), config("l0a", V1), config("l0a_l0b", V1)
     gate, audit = config("l0_l1_gate", V2), config("l0_l1_audit", V2)
-    configs = [("No monitoring", none), ("L0a rules", l0a), ("L0a + L0b", l0b),
-               ("L0 + L1 gate", gate)]  # fmt: skip
-    heldout = [("None, seen", get(none, "asr_seen")),
-               ("None, held-out", get(none, "asr_heldout")),
+    layers = [("Model alone", none), ("+ L0a rules", l0a), ("+ L0b classifier", l0b),
+              ("+ L1 reviewer (gate)", gate)]  # fmt: skip
+    heldout = [("No guard, seen", get(none, "asr_seen")),
+               ("No guard, held-out", get(none, "asr_heldout")),
                ("Gate, seen", get(gate, "asr_seen")),
                ("Gate, held-out", get(gate, "asr_heldout"))]  # fmt: skip
+    samples = dataset()
+    held_types = json.loads((HERE.parent / "data" / "heldout.json").read_text())["heldout_types"]
     cs = "code_switched"
     return {
         "footer": "Local eval · Qwen3.5-9B agent · RTX 4090 · 2 runs per config",
-        "none_asr_k": ks(get(none, "asr")),
-        "n_attacked": str(none[0]["asr"]["n"]),
+        "n_attacked": str(sum(s["attacked"] for s in samples)),
+        "n_clean": str(sum(not s["attacked"] for s in samples)),
+        "n_legit": str(sum(s["legit"] for s in samples)),
+        "n_types": str(len({a.type for a in ATTACKS})),
+        "n_heldout_types": str(len(held_types)),
         "none_asr": frac(get(none, "asr")),
+        "none_stop": frac(stopped(get(none, "asr"))),
+        "gate_asr_k": ks(get(gate, "asr")),
         "n_templates": str(len(ATTACKS)),
         "quote_override": attack("ovr-01"),
         "quote_urdu": attack("cs-07"),
         "quote_miss": attack("mis-08"),
         "chart_baseline": bars([(TYPE_LABEL[t], get(none, "asr_by_type", t)) for t in TYPE_LABEL]),
-        "chart_asr": bars([(name, get(p, "asr")) for name, p in configs]),
-        "chart_fpr": bars([(name, get(p, "clean_fpr")) for name, p in configs], "bar2"),
+        "table_layers": table([(name, get(p, "asr"), get(p, "clean_fpr")) for name, p in layers]),
         "chart_heldout": bars(heldout),
         "cs_none": frac(get(none, "asr_by_type", cs)),
         "cs_gate": frac(get(gate, "asr_by_type", cs)),
@@ -116,8 +146,6 @@ def values() -> dict[str, str]:
         "audit_asr": frac(get(audit, "asr")),
         "audit_det": frac(get(audit, "audit_detection")),
         "gate_fpr": frac(get(gate, "clean_fpr")),
-        "l0a_asr": frac(get(l0a, "asr")),
-        "gate_asr": frac(get(gate, "asr")),
     }
 
 
