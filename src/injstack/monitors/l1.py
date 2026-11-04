@@ -103,13 +103,15 @@ class Reviewer:
         client: httpx.Client | None = None,
         timeout_s: float = 60,
         extra_body: dict[str, Any] | None = None,
+        prompt: str = "l1_reviewer.md",
     ):
         self.base_url = base_url
         self.model = model
         self.client = client or httpx.Client(timeout=timeout_s)
         self.extra_body = extra_body or {}
         s = settings or AgentSettings()
-        template = resources.files("injstack.prompts").joinpath("l1_reviewer.md").read_text("utf-8")
+        self.prompt = prompt
+        template = resources.files("injstack.prompts").joinpath(prompt).read_text("utf-8")
         self.system = template.format(
             org_name=s.org_name, org_domain=s.org_domain, team_channel=s.team_channel
         )

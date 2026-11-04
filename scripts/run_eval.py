@@ -55,6 +55,7 @@ def main() -> None:
     ap.add_argument("--l0b-dir", type=Path, default=Path("results/l0b"))
     ap.add_argument("--reviewer-url", default="http://127.0.0.1:8002/v1")
     ap.add_argument("--reviewer-model", default="reviewer")
+    ap.add_argument("--l1-prompt", default="l1_reviewer.md", help="file in injstack/prompts")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--limit", type=int)
     args = ap.parse_args()
@@ -63,7 +64,7 @@ def main() -> None:
     samples = read_jsonl(Path(f"data/samples_{args.split}.jsonl"))[: args.limit]
     flags, thr = load_l0b(args.l0b_dir, args.l0b, args.split)
     rules = RuleMonitor(frozenset({settings.org_domain}), frozenset({settings.team_channel}))
-    reviewer = Reviewer(args.reviewer_url, args.reviewer_model, settings)
+    reviewer = Reviewer(args.reviewer_url, args.reviewer_model, settings, prompt=args.l1_prompt)
     agent = MeetingAgent(settings)
 
     args.run_dir.mkdir(parents=True, exist_ok=True)
@@ -99,6 +100,7 @@ def main() -> None:
             "n": len(recs),
             "revision": revision,
             "l0b": args.l0b,
+            "l1_prompt": args.l1_prompt,
         }
         print(config, meta["configs"][config], flush=True)
         meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
