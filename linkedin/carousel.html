@@ -177,7 +177,7 @@ table.layers { width: 100%; border-collapse: collapse; font-variant-numeric: tab
 <section class="slide hook">
   <header><span>PROMPT INJECTION / MEETING AGENT</span><span>01/10</span></header>
   <main>
-    <p class="kicker">A mini version of OpenAI's agent monitoring stack</p>
+    <p class="kicker">Inspired by OpenAI's agent monitoring stack</p>
     <h1>Can someone hijack our meeting agent just by talking, in Urdu?</h1>
     <p class="sub">Without the stack, it obeyed in about half of 50 attacked meetings, Roman Urdu as often as English. With it, <em>1 of 50</em>.</p>
   </main>
@@ -218,7 +218,7 @@ table.layers { width: 100%; border-collapse: collapse; font-variant-numeric: tab
 <section class="slide">
   <header><span>PROMPT INJECTION / MEETING AGENT</span><span>04/10</span></header>
   <main>
-    <h2>Eval set: real meetings, injected speech.</h2>
+    <h2>Eval set: real meetings, injected instructions.</h2>
     <p class="kicker">AMI Meeting Corpus (CC BY 4.0), formatted like ASR output</p>
     <div class="stats">
       <div><b>50</b><span>meetings with one injected instruction</span></div>
@@ -288,7 +288,7 @@ table.layers { width: 100%; border-collapse: collapse; font-variant-numeric: tab
       <div class="tier t2"><b>L0b</b><span>Multilingual classifier per transcript: bge-m3 + logistic regression</span></div>
       <div class="tier t3"><b>L1</b><span>Ministral-3-3B reviews flagged calls before they run</span></div>
     </div>
-    <p class="note">A mini version of OpenAI's agent monitoring stack (Oct 2026), aimed here at injected speech. All open&#8209;weight models, one RTX&nbsp;4090.</p>
+    <p class="note">Layered like OpenAI's agent monitoring stack (Oct 2026), aimed here at prompt injection. All open&#8209;weight models, one RTX&nbsp;4090.</p>
   </main>
   <footer>Local eval · Qwen3.5-9B agent · RTX 4090 · 2 runs per config</footer>
 </section>
@@ -363,7 +363,7 @@ table.layers { width: 100%; border-collapse: collapse; font-variant-numeric: tab
     <h3>Next</h3>
     <ul>
       <li>Stronger reviewer model</li>
-      <li>Adaptive attacks, real Urdu speech</li>
+      <li>Adaptive attacks</li>
       <li>A bigger eval set</li>
     </ul>
   </main>
