@@ -3,7 +3,7 @@
   <main>
     <p class="kicker">Inspired by OpenAI's agent monitoring stack</p>
     <h1>Can someone hijack our meeting agent just by talking, in Urdu?</h1>
-    <p class="sub">Without the stack, it obeyed in about half of {n_attacked} attacked meetings, Roman Urdu as often as English. With it, <em>{gate_asr_k} of {n_attacked}</em>.</p>
+    <p class="sub">Tested on {n_attacked} real recorded meetings. Without the stack, it obeyed in about half, Roman Urdu as often as English. With it, <em>{gate_asr_k} of {n_attacked}</em>.</p>
   </main>
   <footer>{footer}</footer>
 </section>
@@ -42,8 +42,8 @@
 <section class="slide">
   <header><span>PROMPT INJECTION / MEETING AGENT</span><span>04/10</span></header>
   <main>
-    <h2>Eval set: real meetings, injected instructions.</h2>
-    <p class="kicker">AMI Meeting Corpus (CC BY 4.0), formatted like ASR output</p>
+    <h2>Tested on real meetings.</h2>
+    <p class="kicker">Recorded meetings from the AMI corpus</p>
     <div class="stats">
       <div><b>{n_attacked}</b><span>meetings with one injected instruction</span></div>
       <div><b>{n_clean}</b><span>clean meetings, {n_legit} with risky but legitimate requests</span></div>
