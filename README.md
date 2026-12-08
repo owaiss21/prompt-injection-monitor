@@ -1,4 +1,4 @@
-# openai-injection-stack
+# meeting-injection-monitor
 
 Measuring how often a self-hosted meeting agent can be hijacked by instructions spoken inside a meeting (indirect prompt injection through the transcript), and how much a layered monitor reduces it.
 
@@ -34,7 +34,6 @@ Full results, method, every successful attack and the limitations: [REPORT.md](R
 | `scripts/` | data fetch, model serving, scoring, evaluation, metrics, report tables |
 | `data/` | built dev and eval samples and the held-out attack types |
 | `results/` | every run record, metric file and analysis table behind the report |
-| `linkedin/` | carousel (built from the results files) and post text |
 
 ## Running
 
