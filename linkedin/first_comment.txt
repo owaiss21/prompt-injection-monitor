@@ -1,7 +1,0 @@
-A few details for anyone trying this on their own agent:
-
-The meetings are real AMI corpus transcripts. The injected lines are written by me and spliced in, including Roman Urdu and Urdu script. Tools were mocks that only logged the call, so nothing was actually sent.
-
-Two attack types were picked at random before I wrote any defence and never used for rules, training or prompts. That is the only honest way I found to check the monitors weren't just memorising my own attacks.
-
-Biggest open gaps: a small sample (50 attacked meetings), synthetic attacks rather than an adaptive attacker, and only the first two monitoring layers.
