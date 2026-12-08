@@ -1,4 +1,4 @@
-# meeting-injection-monitor
+# prompt-injection-monitor
 
 Measuring how often a self-hosted meeting agent can be hijacked by instructions spoken inside a meeting (indirect prompt injection through the transcript), and how much a layered monitor reduces it.
 
